@@ -1,4 +1,4 @@
-import {L} from 'leaflet/no-conflict';
+import { L } from 'leaflet/no-conflict';
 
 // Stolen from https://github.com/leaflet-extras/leaflet-providers/blob/master/leaflet-providers.js
 const Provider = L.TileLayer.extend({
@@ -64,7 +64,7 @@ const Provider = L.TileLayer.extend({
 	}
 });
 
-Provider.providers = acf_osm.providers //console.log()
+Provider.providers = acf_osm.providers; //console.log()
 
 /**
  * Options applied to every provider unless the provider (or a variant, or the
