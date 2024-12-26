@@ -1,6 +1,6 @@
 {
   "phpVersion": "8.2",
-  "plugins": [ "secure-custom-fields" ],
+  "plugins": [ "." ],
   "env": {
     "tests": {
       "config": {
