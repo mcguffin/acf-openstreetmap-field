@@ -101,19 +101,71 @@ class SettingsOpenStreetMap extends Settings {
 
 					?>
 					</div>
-					<div class="acf-osm-test-map-container">
-						<div class="acf-osm-test-map">
-							<div
-								data-map="leaflet"
-								data-map-lat="53.55064"
-								data-map-lng="10.00065"
-								data-map-zoom="12"
-								data-map-layers="<?php esc_attr_e( json_encode(['OpenStreetMap']) ); ?>"
-								>
+				</div>
+				*/ ?>
+				<div class="tab-content acf-osm-tab-2">
+					<h3><?php esc_html_e('Map Tile Provider Settings', 'acf-openstreetmap-field') ?></h3>
+					<?php $this->providers_description(); ?>
+					<div class="acf-osm-settings">
+						<div class="acf-osm-provider-settings">
+						<?php
+
+						$provider_settings = $providers->get_providers( [], true );
+
+						foreach ( $provider_settings as $provider_key => $provider_data ) {
+
+							$this->print_provider_setting( $provider_key, $provider_data );
+
+						}
+
+						?>
+						</div>
+						<div class="acf-osm-test-map-container">
+							<div class="acf-osm-test-map">
+								<div
+									data-test="providers"
+									data-map="leaflet"
+									data-map-lat="53.55064"
+									data-map-lng="10.00065"
+									data-map-zoom="12"
+									data-map-layers="<?php echo esc_attr( json_encode(['OpenStreetMap.Mapnik']) ); ?>"
+									>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+				<div class="tab-content acf-osm-tab-3">
+					<h3><?php esc_html_e('Geocoder Options', 'acf-openstreetmap-field') ?></h3>
+					<div class="acf-osm-geocoder-settings">
+
+						<table class="form-table" role="presentation"><?php
+						do_settings_fields( $this->optionset, 'geocoder' )
+						?></table>
+
+						<div class="acf-osm-test-map-container">
+							<div class="acf-osm-test-map">
+								<div
+									class="leaflet-map"
+									data-test="geocoders"
+									data-map="leaflet"
+									data-map-lat="53.55064"
+									data-map-lng="10.00065"
+									data-map-zoom="9"
+									data-map-layers="<?php echo esc_attr( json_encode(['OpenStreetMap.Mapnik']) ); ?>"
+									>
+								</div>
+							</div>
+							<p class="description">
+								<?php esc_html_e('Use search to geocode.','acf-openstreetmap-field'); ?><br />
+								<?php esc_html_e('Click on the map for reverse geocode.','acf-openstreetmap-field'); ?>
+							</p>
+							<h3><?php esc_html_e('Geocoder response', 'acf-openstreetmap-field'); ?></h3>
+							<pre class="acf-osm-geocode-response code card"></pre>
+						</div>
+					</div>
+				</div>
+
 				<?php
 				submit_button( __('Save Settings' , 'acf-openstreetmap-field' ) );
 				?>
