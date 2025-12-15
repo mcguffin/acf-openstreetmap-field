@@ -20,6 +20,8 @@ class SettingsOpenStreetMap extends Settings {
 
 		$core = Core\Core::instance();
 
+		add_option( 'acf_osm_geocoder', $this->geocoder_defaults, '', true );
+
 		add_option( 'acf_osm_provider_tokens', [], '', false );
 		add_option( 'acf_osm_providers', $this->get_default_option_providers(), '', false );
 		add_option( 'acf_osm_proxy', [], '', false );
