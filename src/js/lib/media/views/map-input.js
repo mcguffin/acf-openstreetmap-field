@@ -582,7 +582,15 @@ class MapInput extends Backbone.View {
 
 		const selectedLayers = this.model.get('layers')
 		const allLayers      = (this.config.restrict_providers || Object.values(acf_osm_admin.options.leaflet_layers))
-			.map( providerKey => L.tileLayer.provider( providerKey ) )
+			.map( providerKey => {
+				try {
+					return L.tileLayer.provider( providerKey )
+				} catch(err) {
+					console.error(`ACF OpenStreemap Field: ${err}`)
+					return false
+				}
+			} )
+			.filter( el => !! el )
 
 		const baseLayers     = Object.fromEntries( allLayers.filter( l => ! l.overlay ).map( l => [ l.providerKey, l ] ) )
 		const overlays       = Object.fromEntries( allLayers.filter( l => l.overlay ).map( l => [ l.providerKey, l ] ) )
