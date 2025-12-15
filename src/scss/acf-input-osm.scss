@@ -1,13 +1,12 @@
 @use "sass:math";
+@use 'sass:color';
+@use 'variables/variables' as *;
 
-@import 'variables/variables';
+@forward 'leaflet.locatecontrol/src/L.Control.Locate';
+@forward 'leaflet-control-geocoder/dist/Control.Geocoder';
 
-@import 'mixins/mixins';
+@forward 'lib/leaflet/index';
 
-@import 'lib/leaflet/index';
-
-@import 'leaflet.locatecontrol/src/L.Control.Locate';
-@import 'leaflet-control-geocoder/dist/Control.Geocoder';
 
 
 [data-map="leaflet"] {
@@ -175,15 +174,15 @@
 		position: absolute;
 		opacity: 0;
 		border: 4px solid $wp-blue;
-		@media screen and (min-width: 768px) {
-			border-width: 2px;
-		}
 		border-radius: 50%;
 
 		animation-name: pling;
 		animation-duration: 0.75s;
 		animation-iteration-count: 1;
 		animation-timing-function: ease-in;
+		@media screen and (min-width: 768px) {
+			border-width: 2px;
+		}
 	}
 }
 
@@ -304,93 +303,14 @@ $leaflet-panes: (
 	overscroll-behavior: contain;
 }
 
-@keyframes following {
-	from { color: $wp-blue }
-	to { color: mix($wp-blue-light,$wp-blue-lighter) }
-}
 
 .leaflet-control {
 	a {
-		.dashicons {
-			line-height: 30px;
-		}
-	}
-}
-
-.leaflet-control-locate {
-	& + .leaflet-control-add-location-marker {
-		display: none;
-		border-top-left-radius: 0;
-		border-top-right-radius: 0;
-		border-top-width: 0 !important;
-		margin-top: -10px !important;
-	}
-	&.active {
-		[data-can-add-marker="true"] & {
-			.dashicons-location-alt {
-				position: relative;
-				&::before {
-					content: $dashicon-location;
-				}
-			}
-			border-bottom-left-radius: 0;
-			border-bottom-right-radius: 0;
-			& + .leaflet-control-add-location-marker {
-				display: block;
-			}
-		}
-	}
-	&:not(.active):not(.following) {
-		.dashicons:not(.dashicons-warning) {
-			border-radius: 50%;
-			outline: 1px solid currentcolor;
-			outline-offset: -3px;
-			border-image: conic-gradient( currentcolor 6deg, transparent 6deg 90deg, currentcolor 90deg 96deg, transparent 96deg 180deg, currentcolor 180deg 186deg, transparent 186deg 270deg, currentcolor 270deg 276deg, transparent 276deg );
-			border-width: 0.5em;
-			border-style: solid;
-			box-sizing: border-box;
-			border-image-repeat: stretch;
-			border-image-slice: 50%;
-			transform: rotate(-3deg);
-			margin-top: 5px;
-			// background: radial-gradient( #ffff 10%, #fff0 10%, #0000 60%, #000f 60%, #000f 70%, #0000 70% );
-			&::before {
-				// content: "\f543"; /* plus-alt2 */
-				color: transparent;
-			}
-		}
-	}
-	&.following {
-		.dashicons {
-			color: $wp-blue-lighter;
-			animation-name: following;
-			animation-duration: 2s;
-			animation-iteration-count: infinite;
-			animation-direction: alternate;
-		}
-	}
-	a {
-		.dashicons-warning {
-			color: $wp-red;
-		}
-		.spinner {
-			float:none;
-			margin: -3px 0 0 0;
-		}
-	}
-}
-.leaflet-control-add-location-marker {
-	.dashicons {
-		&::before {
-			line-height: 30px;
-			font-size: 18px;
-		}
-		&::after {
-			content: $dashicon-plus;
-			font-size: 13px;
-			position: absolute;
-			top: -6px;
-			right: 0;
+		.spinner { margin: 0; }
+		&:has(>:is(.dashicons,.spinner)) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
 		}
 	}
 }

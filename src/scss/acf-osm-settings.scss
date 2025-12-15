@@ -1,6 +1,5 @@
 @use "sass:math";
-
-@import 'variables/variables';
+@use 'variables/variables' as *;
 
 @import 'mixins/mixins';
 

@@ -1,0 +1,101 @@
+@use 'sass:color';
+@use '../../variables/variables' as *;
+
+@keyframes following {
+	from { color: $wp-blue }
+	to { color: color.mix($wp-blue-light,$wp-blue-lighter) }
+}
+
+.leaflet-control-locate {
+	& + .leaflet-control-add-location-marker {
+		display: none;
+	}
+	&.active {
+		margin-bottom: 0;
+		& + .leaflet-control-add-location-marker {
+			display: block;
+		}
+	}
+	&:not(.active) {
+		.dashicons:not(.dashicons-warning) {
+			// crosshair
+			mask-image:
+				radial-gradient(
+					#0000,
+					#0000 2px,
+					#0000 2px,
+					#0000 7px,
+					#ffff 7px,
+					#ffff 8px,
+					#0000 8px
+				),
+				linear-gradient(to bottom,
+					#0000,
+					#0000 calc(50% - 0.5px),
+					#ffff calc(50% - 0.5px),
+					#ffff calc(50% + 0.5px),
+					#0000 calc(50% + 0.5px),
+					#0000
+				),
+				linear-gradient(to right,
+					#0000,
+					#0000 calc(50% - 0.5px),
+					#ffff calc(50% - 0.5px),
+					#ffff calc(50% + 0.5px),
+					#0000 calc(50% + 0.5px),
+					#0000
+				),
+				linear-gradient(to bottom,
+					#0000,
+					#0000 calc(50% - 0.5px),
+					#ffff calc(50% - 0.5px),
+					#ffff calc(50% + 0.5px),
+					#0000 calc(50% + 0.5px),
+					#0000
+				),
+				linear-gradient(to right,
+					#0000,
+					#0000 calc(50% - 0.5px),
+					#ffff calc(50% - 0.5px),
+					#ffff calc(50% + 0.5px),
+					#0000 calc(50% + 0.5px),
+					#0000
+				)
+				;
+			mask-size:
+				100% 100%,
+				7px 100%,
+				100% 7px,
+				7px 100%,
+				100% 7px;
+			mask-position:
+				center center,
+				left center,
+				center bottom,
+				right center,
+				center top;
+			mask-repeat: no-repeat;
+			background-color: currentColor;
+
+			&::before {
+				color: transparent;
+			}
+		}
+	}
+	a {
+		.dashicons-warning {
+			color: $wp-red;
+		}
+	}
+}
+.leaflet-control-add-location-marker {
+	.dashicons {
+		&::after {
+			content: $dashicon-plus;
+			font-size: 13px;
+			position: absolute;
+			top: 0;
+			right: 0;
+		}
+	}
+}
