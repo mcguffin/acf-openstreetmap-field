@@ -58,7 +58,6 @@ class MapInput extends Backbone.View {
 	}
 
 	get canAddMarker() {
-		console.log('cnAddMarker',this.countMarkers , this.maxMarkers)
 		return this.countMarkers < this.maxMarkers
 	}
 
@@ -388,7 +387,6 @@ class MapInput extends Backbone.View {
 
 	addMarkerByLatLng(latlng) {
 		// no more markers
-		console.log('can',this.canAddMarker)
 		if ( ! this.canAddMarker ) {
 			return;
 		}
