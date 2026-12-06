@@ -71,7 +71,7 @@ npm run dev-test
 ```
 
 ### Unit Tests
-Unit tests are run in [wordpress/env](https://www.npmjs.com/package/@wordpress/env/v/2.0.0), which is basically a docker container. [Docker Desktop](https://docs.docker.com/desktop/) is required.
+Unit tests are run in [wordpress/env](https://www.npmjs.com/package/@wordpress/env), which is basically a docker container. [Docker Desktop](https://docs.docker.com/desktop/) is required.
 
 Unit tests are run against PHP 7.4 (legacy) and 8.3 (edge).  
 

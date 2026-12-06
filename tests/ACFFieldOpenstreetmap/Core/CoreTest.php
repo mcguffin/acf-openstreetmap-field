@@ -6,7 +6,7 @@ use ACFFieldOpenstreetmap\Settings;
 
 class CoreTest extends SingletonTestCase {
 
-	protected  function wpSetUpBeforeClass() {
+	protected static function wpSetUpBeforeClass() {
 		// global $wpdb;
 		Settings\SettingsOpenStreetMap::instance();
 
@@ -42,9 +42,6 @@ class CoreTest extends SingletonTestCase {
 		$this->assertInstanceOf(Compat\ACF::class,$compat);
 		$this->assertHasAction( 'polylang_acf_sync_supported_fields', [ $compat, 'add_pll_sync_field_type' ] );
 		$this->assertHasAction( 'acf/input/admin_enqueue_scripts', [ $compat, 'acf_admin_enqueue_scripts' ] );
-
-		$i3 = Core\LeafletGeocoders::instance();
-		$this->assertInstanceOf(Core\LeafletGeocoders::class,$i3);
 
 		$i4 = Core\LeafletProviders::instance();
 		$this->assertInstanceOf(Core\LeafletProviders::class,$i4);

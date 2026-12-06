@@ -1,7 +1,7 @@
 {
-  "phpVersion": "8.3",
-  "core": "WordPress/WordPress#6.7.1",
-  "plugins": [ ".","WordPress/secure-custom-fields" ],
+  "phpVersion": "8.5",
+  "core": "WordPress/WordPress#7.1.5",
+  "plugins": [ "." ],
   "env": {
     "tests": {
       "config": {

@@ -1,8 +1,6 @@
 @use "sass:math";
 @use 'variables/variables' as *;
 
-@import 'mixins/mixins';
-
 .leaflet-bar-part {
 	.dashicons {
 		margin-top: 4px;
