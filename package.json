@@ -12,6 +12,7 @@
     "rollback": "git reset --hard HEAD~ && git push origin +master",
     "postinstall": "composer install",
     "audit": "./vendor/squizlabs/php_codesniffer/bin/phpcs . --report=code --standard=./phpcs-security.ruleset.xml -n -s > ./phpcs-report.txt || exit 0",
+    "pack": "git archive --format=zip --prefix=acf-openstreetmap-field/ --output=../acf-openstreetmap-field.zip --worktree-attributes HEAD",
     "ver": "echo \"<?php return $(jq .version < ./package.json);\" > include/version.php"
   },
   "repository": {
