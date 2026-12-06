@@ -459,6 +459,7 @@ class MapInput extends Backbone.View {
 				}
 			}, options.nominatim),
 			geocoder_options = Object.assign({
+				scale: 'auto',
 				collapsed: false,
 				position: 'above',
 				placeholder: i18n.search,
