@@ -131,15 +131,6 @@
 		},
 		"isOverlay": true
 	},
-	"OpenFireMap": {
-		"url": "https://openfiremap.de/hytiles/{z}/{x}/{y}.png",
-		"options": {
-			"minZoom": 11,
-			"maxZoom": 18,
-			"attribution": "Map data: {attribution.OpenStreetMap} | Map style: &copy; <a href=\"http://www.openfiremap.org\">OpenFireMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC-BY-SA</a>)"
-		},
-		"isOverlay": true
-	},
 	"SafeCast": {
 		"url": "https://s3.amazonaws.com/te512.safecast.org/{z}/{x}/{y}.png",
 		"options": {
