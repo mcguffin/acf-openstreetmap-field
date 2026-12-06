@@ -527,7 +527,7 @@ class OpenStreetMap extends \acf_field {
 				if ( $field['max_markers'] !== 0 && ! count( $value[ 'markers' ] ) ) {
 
 					$value['markers'][] = [
-						'label'	=> wp_kses_post( $value['address'] ),
+						'label'	=> wp_kses_post( html_entity_decode($value['address']) ),
 						'default_label'	=> '',
 						'lat'	=> $value['lat'],
 						'lng'	=> $value['lng'],
@@ -549,9 +549,8 @@ class OpenStreetMap extends \acf_field {
 			// typecast values
 			$marker['lat'] = floatval( $marker['lat'] );
 			$marker['lng'] = floatval( $marker['lng'] );
-
-			$marker['label'] = wp_kses_post( $marker[ 'label' ], [], $allowed_protocols = '' );
-			$marker['default_label'] = wp_kses_post( $marker[ 'default_label' ], [], $allowed_protocols = '' );
+			$marker['label'] = wp_kses_post( html_entity_decode($marker[ 'label' ]) );
+			$marker['default_label'] = wp_kses_post( html_entity_decode($marker[ 'default_label' ]) );
 		}
 
 		// store data to be used by ACF GM Field
@@ -567,7 +566,7 @@ class OpenStreetMap extends \acf_field {
 		}
 
 		// Sanitize HTML from address
-		$value[ 'address' ] = wp_kses_post( $value[ 'address' ] );
+		$value[ 'address' ] = wp_kses_post( html_entity_decode($value[ 'address' ]) );
 
 		//
 		// Layers
@@ -580,7 +579,6 @@ class OpenStreetMap extends \acf_field {
 		}
 
 		return array_intersect_key( $value, $this->default_values );
-
 	}
 
 	/**
