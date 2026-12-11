@@ -115,17 +115,19 @@ No.
 
 == Upgrade Notice ==
 
-**Attention:** Version 1.5.0 may involve some breaking changes.
-
-The global Leaflet object is no longer available.
+This release fixes an xss vulnerability, allowing a subscriber+ user to smuggle arbitrary javascript into the backend, if the user profile page includes a map with markers activated. (CVE-2026-145345, reported by Wordfence Intelligence)
 
 
 == Changelog ==
 
 = 1.6.2 =
+ - Security: Fix authenticated XSS in marker label
  - Support proxy on multisite
  - Introduce proxy WP-CLI commands
  - Fix: Content-Type HTTP-Header for some providers
+ - Fix: add referrer policy 'strict-origin-when-cross-origin' to maptile requests (Kudos to [Remon Pel](https://github.com/rmpel))
+ - Providers: Add CartoDB API Key [Cesare Martino](https://github.com/uaustudio)
+ - Providers: Remove OpenFireMap
 
 = 1.6.1 =
  - Fix PHP fatal during upgrade
