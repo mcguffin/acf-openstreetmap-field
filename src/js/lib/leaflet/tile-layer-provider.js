@@ -64,7 +64,7 @@ const Provider = L.TileLayer.extend({
 	}
 });
 
-Provider.providers = acf_osm.providers; //console.log()
+Provider.providers = acf_osm.providers;
 
 /**
  * Options applied to every provider unless the provider (or a variant, or the
@@ -81,7 +81,7 @@ Provider.defaultOptions = {
 	referrerPolicy: 'strict-origin-when-cross-origin',
 }
 
-L.TileLayer.Provider = Provider
+L.TileLayer.Provider = Provider;
 
 L.tileLayer.provider = function ( provider, options ) {
 	return new Provider(provider, options);
