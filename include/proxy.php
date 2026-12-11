@@ -163,8 +163,14 @@ if ( ! $request_status ) {
 
 http_response_code( $http_status );
 
-if ( isset( $http_response_header ) ) {
-	foreach ( $http_response_header as $response_header ) {
+if ( function_exists('http_get_last_response_headers') ) {
+	$response_headers = http_get_last_response_headers();
+} else if ( isset( $http_response_header ) ) {
+	$response_headers = $http_response_header;
+}
+
+if ( isset( $response_headers ) ) {
+	foreach ( $response_headers as $response_header ) {
 		if ( preg_match( $response_reg, $response_header ) ) {
 			header( $response_header );
 		}
