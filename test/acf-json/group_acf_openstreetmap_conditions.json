@@ -38,7 +38,7 @@
             "type": "message",
             "instructions": "",
             "required": 0,
-			"conditional_logic": [
+            "conditional_logic": [
                 [
                     {
                         "field": "field_9x323cd66967x",
