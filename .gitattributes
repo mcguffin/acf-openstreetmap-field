@@ -21,3 +21,7 @@ phpcs*.xml export-ignore
 phpunit.* export-ignore
 webpack.config.js export-ignore
 .wp-*.json export-ignore
+.babelrc
+.editorconfig
+.eslint*
+.wp-release-info.json
